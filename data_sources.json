@@ -10,5 +10,23 @@
     "ref": "9f051cd607b9a42aa3afc498e57737200ef22024",
     "path": "data/raw/2021/gram_panchayat_pradhan_candidates.csv.gz",
     "sha256": "8a7075bee6b59ebd0fc26c0630de2aadad1aec9edfdea34390661c754967c179"
+  },
+  "bihar": {
+    "provider": "local_elections_bihar",
+    "ref": "3d1806768233f71c2dc49a55f2fd0c9f002f662b",
+    "path": "data/release/2016/candidates.parquet",
+    "sha256": "af592cfa5e5c35782c84da40fa5a89166a89e59f1980112d681e0304172915fd"
+  },
+  "bihar_seats": {
+    "provider": "local_elections_bihar",
+    "ref": "3d1806768233f71c2dc49a55f2fd0c9f002f662b",
+    "path": "data/release/2016/seats.parquet",
+    "sha256": "b6687ac806078cbc5280de07d1d5e7d8938873405785a779ad078066a61fef98"
+  },
+  "uttarakhand": {
+    "provider": "local_elections_uttarakhand",
+    "ref": "3fb85fe6af7a63b4ac5d9a9be24f385cc5bf4e1d",
+    "path": "data/raw/secresult/uttarakhand-panchayat-elections.csv",
+    "sha256": "cf95e7c91ed41910c79f596c4634f7e2e67107f047676fb90c5ecdc88decbf21"
   }
 }
