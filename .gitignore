@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.py[cod]
+
+tables/candidates.csv.gz
+tables/seat_level.csv.gz

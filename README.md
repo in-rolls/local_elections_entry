@@ -1,62 +1,58 @@
 # election_entry
 
-How many people contest a gram-panchayat head seat in India, and what that
-does to the vote. A descriptive study of candidate entry across four states,
+How many people contest a gram-panchayat head seat in India, and how
+are votes distributed among them? A descriptive study of candidate entry across four states,
 built on the [in-rolls](https://github.com/in-rolls) local-election data.
 
 The name is the [excess-entry theorem](https://en.wikipedia.org/wiki/Excess_entry_theorem)
 (Mankiw and Whinston, 1986): with free entry and a business-stealing
 externality, more competitors pile into a market than is efficient.
-Panchayat elections are non-partisan, so there is little party gatekeeping
-to consolidate the field, and the equilibrium number of candidates scales
-with the value of the seat over the cost of standing. The data show that
-scaling, and the welfare cost that comes with it: winners elected on a
-quarter of the vote.
+Here the comparison is descriptive. We observe candidate counts and
+vote shares. Assessing excess entry would also require information on
+entry costs, the value of office and the consequences for voters.
 
 ## Findings
 
-All posts are gram-panchayat heads and comparable (sarpanch, mukhiya,
-pradhan).
+The posts are gram-panchayat heads (sarpanch, mukhiya, pradhan).
 
-**Contestation scales across states.** Mean candidates per seat: Uttarakhand
-3.1-3.9, Rajasthan 6.0, UP 7.5, Bihar 12.0. The distributions barely
-overlap; Bihar's 25th percentile (8) beats UP's median (7) and Rajasthan's
-75th (8).
+**Contestation varies across states.** Mean candidates per recorded contest
+range from 3.1–3.9 in Uttarakhand to 12.0 in Bihar. Bihar's 25th percentile
+(8) exceeds UP's median (7) and equals Rajasthan's 75th percentile (8).
+Effective N is one divided by the sum of squared vote shares. Two candidates
+polling 80% and 20% count as 1.47 equally supported candidates.
 
 | state (year) | p25 | p50 | p75 | mean | median effective N |
 |---|---|---|---|---|---|
-| Uttarakhand (2019) | 2 | 3 | 4 | 3.1 | 3.0 |
+| Uttarakhand (2019) | 2 | 3 | 4 | 3.1 | 2.26 |
 | Rajasthan (2020) | 3 | 5 | 8 | 6.0 | — |
 | UP (2021) | 5 | 7 | 9 | 7.5 | 3.5 |
 | Bihar (2016) | 8 | 11 | 15 | 12.0 | 5.5 |
 
-**The votes split, and the mandate erodes.** The typical Bihar mukhiya wins
-with 28% of the vote; 92% of winners fall short of a majority and 67% short
-of a third. In 92% of Bihar seats the result is "split-decided": the votes
-held by third-place-and-below candidates exceed the winner's margin over the
-runner-up, so the field could have flipped it. UP and Uttarakhand are milder
-(78% and 66% split-decided) but the pattern is monotonic everywhere: more
-candidates, weaker winners, more split-decided seats. Condorcet cycles are
-not observable here (no ranked ballots), but this is the condition under
-which the plurality winner is unlikely to be the majority's choice.
+**Larger fields tend to have lower winning shares.** The typical Bihar
+mukhiya wins with 28% of the vote. In 92.36% of contests with usable
+tallies, the leader receives less than half and in 66.59% less than a
+third. The share below half is 77.51% in UP and 48.22% in Uttarakhand.
+Trailing votes exceed the margin over the runner-up exactly when the
+leader receives less than half. We count this once. We cannot tell how
+voters would choose between the top two candidates.
 
-**Reservation swaps the field, it does not shrink it.** Women-reserved and
-open seats draw essentially the same number of candidates at every quartile,
-in every state. The caste dimension moves contestation and only in two
-states: SC-reserved seats are more contested than General in Bihar (14.9 vs
-10.7) and UP (8.5 vs 7.2), flat in Rajasthan and Uttarakhand.
+**Reservation and entry.** Women-reserved and other seats have similar
+median candidate counts in several states. In Rajasthan the medians are
+five and six, respectively. Among seats without a women's reservation,
+SC-reserved seats average more candidates than General seats in Bihar
+(14.9 vs 10.7) and UP (8.5 vs 7.2). These comparisons cannot isolate
+the effect of reservation.
 
-**Namesake candidates run above chance.** Two candidates share an identical
-name on 3.7% (Uttarakhand) to 7.0% (Bihar) of ballots, 1.6x to 7x more than
-random name assignment predicts, and almost all are genuinely different
-people (same name, different father). Clusters reach five identical names in
-Bihar, seven in UP. Consistent with engineered vote-splitting, though intent
-is not identified here.
+**Repeated names.** Identical normalized names occur in 3.7% of
+Uttarakhand contests and 6.5% of Bihar contests. Each state exceeds one
+shuffle of recorded names across its contests (seed 42). Local clustering
+alone could produce an excess. Different father or husband names provide
+a second comparison, with missing names excluded. Identity and intent
+remain uncertain.
 
 ## Data
 
-UP and Rajasthan download automatically at the pinned commits below. Clone
-the Bihar and Uttarakhand source repos next to this one (or pass `--root`):
+All four sources download at the revisions in `data_sources.json`.
 
 - [`local_elections_rajasthan`](https://github.com/in-rolls/local_elections_rajasthan) — sarpanch 2020
 - [`local_elections_bihar`](https://github.com/in-rolls/local_elections_bihar) — mukhiya 2016
@@ -67,15 +63,14 @@ the Bihar and Uttarakhand source repos next to this one (or pass `--root`):
 
 ```bash
 pip install -r requirements.txt
-ROOT=..
-python src/build.py        --root "$ROOT" --out tables/candidates.csv.gz
+python src/build.py        --out tables/candidates.csv.gz
 python src/contestation.py --cand tables/candidates.csv.gz
 python src/mandates.py     --cand tables/candidates.csv.gz
 python src/namesakes.py    --cand tables/candidates.csv.gz
 ```
 
 Deterministic. `build.py` harmonizes the four datasets to one
-candidate-level frame (602,404 candidates, 87,838 GP-head seats); the three
+candidate-level frame (599,704 records, 87,579 contest groups); the three
 analysis scripts write CSVs to `tables/` and PNGs to `figures/`.
 
 ## Layout
@@ -83,30 +78,42 @@ analysis scripts write CSVs to `tables/` and PNGs to `figures/`.
 ```
 src/build.py          harmonize the four states -> candidate-level frame
 src/contestation.py   candidates per seat by reservation/caste/year, quartiles, effective N
-src/mandates.py       winner vote share, sub-majority winners, split-decided share
+src/mandates.py       leading share and fraction below half
 src/namesakes.py      same-name candidates per seat vs a chance baseline
 tables/               generated CSVs
 figures/              generated PNGs
 ```
 
-## Caveats
+## Coverage and denominators
 
-- **Effective N and mandates use per-candidate votes**, available for Bihar,
-  UP, and Uttarakhand but not Rajasthan (its file records only winner and
-  runner-up votes).
-- **Cross-state levels partly reflect electorate size.** Bigger panchayats
-  mechanically draw more candidates, so the gradient mixes fragmentation
-  with seat size. Candidates-per-thousand-electors is the fix and is not yet
-  in the repo. Within-state cuts (Uttarakhand over time, reservation within a
-  state) are cleaner.
-- **OBC labels.** Bihar's EBC scheme and a UP spelling variant leave some
-  backward-class seats in an "Other" caste bucket; those seats are real but
-  uncategorized.
-- **"Split-decided" bounds the spoiler potential**, it does not prove the
-  plurality winner is not the Condorcet winner (that needs second
-  preferences). "Namesake" is a form, not a proven intent; the within-state
-  shuffle is a permissive chance baseline because names cluster
-  geographically.
+Each recorded contest has equal weight in the tables. The contestation
+figure averages year means equally within state. The vote tables and
+effective counts require complete, nonnegative candidate votes with a
+positive total. See `vote_seats` for that denominator. Raw counts include
+records with missing names or unavailable votes.
+
+- **Uttarakhand.** Group by year, district, block, raw panchayat label
+  and the listed winner and runner-up names. Keep numeric prefixes and
+  parenthetical qualifiers. Use the candidate tally (`प्राप्‍त मत.2`).
+  The first two vote fields repeat the winner and runner-up totals.
+  Of 18,838 groups, 64 fail a serial, completeness or top-two tally
+  check and contribute only to analyses that do not use votes.
+- **UP.** Group by district, block and gram panchayat. Despite its name,
+  `vote_percentage` holds counts. The next column reports percentages.
+  Drop 15 groups with two winners or percentages inconsistent with 100%
+  after rounding. Keep 65 groups without votes for entry counts.
+- **Bihar.** Join 2016 mukhiya returns to reservations by district,
+  block and unit codes. Of 8,402 seat records, 405 lack returns and two
+  share a code. Exclude both and 48 groups with repeated serials.
+- **Rajasthan.** The 2020 general election cycle includes January 2021
+  records. Group by district, samiti and gram panchayat. Exclude 273
+  groups with conflicting reservation labels or repeated serials.
+  The contesting file lacks candidate votes.
+
+These are provisional contest identifiers. Coverage of unopposed seats,
+missing candidates and differences in electorate size could affect
+comparisons. In the reservation tables, Open means no women's reservation,
+and OBC groups source backward-class labels across different state schemes.
 
 ## License / attribution
 
@@ -120,12 +127,5 @@ SHA-256 checksums. Pooch downloads the declared inputs once and verifies
 their checksums on reuse. All consumers share
 `$INDIA_DATA_HOME/<provider>/<commit>/<relative-path>`; `INDIA_DATA_HOME`
 defaults to `~/data`. An existing verified cache supports offline rebuilds.
-
-- UP v1.2: `9f051cd607b9a42aa3afc498e57737200ef22024`,
-  `data/raw/2021/gram_panchayat_pradhan_candidates.csv.gz`.
-- Rajasthan: `854c415c9a4bf3beef393c170419b1bf8f41b189`,
-  `data/raw/sec_scrape/ContestingSarpanch.csv.gz`.
-
-Bihar and Uttarakhand still read the local repositories supplied by `--root`.
 
 Run the focused input checks with `python -m unittest discover -s tests`.
